@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review Invoice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 500px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .note {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            color: #856404;
+            font-size: 14px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #444;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #333;
+        }
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        .btn-confirm {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 25px;
+        }
+        .btn-confirm:hover {
+            background: #45a049;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .file-name {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Review Extracted Data</h1>
+        <p class="file-name">File: {{ invoice.file_name }}</p>
+
+        <div class="note">
+            ⚠️ Please review and correct any fields before confirming.
+        </div>
+
+        <form method="POST">
+
+            <label>Vendor Name:</label>
+            <input type="text" name="vendor_name" value="{{ invoice.vendor_name }}">
+
+            <label>Invoice No:</label>
+            <input type="text" name="invoice_no" value="{{ invoice.invoice_no }}">
+
+            <label>Date:</label>
+            <input type="date" name="date" value="{{ invoice.date }}">
+
+            <label>Total:</label>
+            <input type="text" name="total" value="{{ invoice.total }}">
+
+            <label>Currency:</label>
+            <input type="text" name="currency" value="{{ invoice.currency }}">
+
+            <button type="submit">Confirm</button>
+
+        </form>
+
+        <a class="back-link" href="/">← Upload Another Invoice</a>
+    </div>
+</body>
+</html>

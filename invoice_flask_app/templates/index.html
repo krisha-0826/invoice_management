@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice Upload</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 500px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .upload-box {
+            border: 2px dashed #4CAF50;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #f9fff9;
+        }
+        input[type="file"] {
+            margin-bottom: 20px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .error {
+            color: red;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff0f0;
+            border-radius: 5px;
+        }
+        .supported {
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 Invoice Processor</h1>
+        <p>Upload your invoice to extract data automatically</p>
+
+        <div class="upload-box">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="invoice_file"
+                       accept=".jpg,.jpeg,.png,.pdf,.bmp,.tiff">
+                <br>
+                <button type="submit">Upload & Extract</button>
+            </form>
+        </div>
+
+        <p class="supported">
+            Supported formats: JPG, JPEG, PNG, PDF, BMP, TIFF
+        </p>
+
+        {% if error %}
+            <p class="error">⚠️ {{ error }}</p>
+        {% endif %}
+
+        <br>
+        <a href="/invoices" style="color:#4CAF50;">
+            View All Invoices →
+        </a>
+    </div>
+</body>
+</html>

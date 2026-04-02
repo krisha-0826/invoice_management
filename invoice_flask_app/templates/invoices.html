@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Invoices</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            color: #444;
+        }
+        tr:hover {
+            background: #f9fff9;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .btn-upload {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+        .btn-upload:hover {
+            background: #45a049;
+        }
+        .empty {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+        }
+        .total-count {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 All Invoices</h1>
+
+        <a class="btn-upload" href="/">+ Upload New Invoice</a>
+
+        {% if invoices %}
+            <p class="total-count">Total: {{ invoices|length }} invoice(s)</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>File Name</th>
+                        <th>Vendor Name</th>
+                        <th>Invoice No</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Currency</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invoice in invoices %}
+                    <tr>
+                        <td>{{ invoice.id }}</td>
+                        <td>{{ invoice.file_name }}</td>
+                        <td>{{ invoice.vendor_name or '—' }}</td>
+                        <td>{{ invoice.invoice_no or '—' }}</td>
+                        <td>{{ invoice.date or '—' }}</td>
+                        <td>{{ invoice.total or '—' }}</td>
+                        <td>{{ invoice.currency or '—' }}</td>
+                        <td>
+                            {% if invoice.status == 'confirmed' %}
+                                <span class="status-confirmed">✅ Confirmed</span>
+                            {% else %}
+                                <span class="status-pending">⏳ Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ invoice.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty">
+                <p>No invoices found.</p>
+                <p>Upload your first invoice to get started!</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
